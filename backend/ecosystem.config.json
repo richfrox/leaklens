@@ -1,0 +1,38 @@
+{
+  "apps": [
+    {
+      "name": "leaklens-chatbot-api",
+      "script": "leaklens_chatbot_api.py",
+      "interpreter": "python3",
+      "cwd": "/home/misp/webportal_leaklens/backend",
+      "args": "",
+      "instances": 1,
+      "exec_mode": "fork",
+      "watch": false,
+      "ignore_watch": ["node_modules", "__pycache__"],
+      "env": {
+        "CHATBOT_API_PORT": "9998",
+        "NODE_ENV": "production"
+      },
+      "error_file": "/home/misp/webportal_leaklens/backend/logs/chatbot-api-error.log",
+      "out_file": "/home/misp/webportal_leaklens/backend/logs/chatbot-api-out.log",
+      "log_date_format": "YYYY-MM-DD HH:mm:ss Z"
+    },
+    {
+      "name": "leaklens-serverbot",
+      "script": "serverbot.js",
+      "cwd": "/home/misp/webportal_leaklens/backend",
+      "instances": 1,
+      "exec_mode": "fork",
+      "watch": false,
+      "ignore_watch": ["node_modules"],
+      "env": {
+        "PORT": "9999",
+        "NODE_ENV": "production"
+      },
+      "error_file": "/home/misp/webportal_leaklens/backend/logs/serverbot-error.log",
+      "out_file": "/home/misp/webportal_leaklens/backend/logs/serverbot-out.log",
+      "log_date_format": "YYYY-MM-DD HH:mm:ss Z"
+    }
+  ]
+}
